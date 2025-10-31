@@ -94,14 +94,71 @@ void delete_address_at_index(struct AddressBook **list, const int index)
 
 void print_all_addresses(struct AddressBook *list)
 {
-    struct AddressBook tmp = *list;
+    struct AddressBook *tmp = list;
     while(tmp != NULL){
 	printf("%s %s %s %s\n", tmp->name, tmp->surname, tmp->email, tmp->phone);
 	tmp = tmp->next;
     }
 }
 
-void print_address(struct AddressBook address)
+void print_address(struct AddressBook *address)
 {
     printf("%s %s %s %s\n", address->name, address->surname, address->email, address->phone);
+}
+
+struct AddressBook *find_address_by_index(struct AddressBook *list, const int index)
+{
+    struct AddressBook *tmp = list;
+    for(int i = 0; i < index; i++){
+	    tmp = tmp->next;
+    }
+    return tmp;
+}
+
+struct AddressBook *find_address_by_name(struct AddressBook *list, char *name)
+{
+    struct AddressBook *tmp = list;
+    while(tmp != NULL){
+	if(strcmp(tmp->name, name) == 0){
+	    break;
+	}
+	tmp = tmp->next;
+    }
+    return tmp;
+}
+
+struct AddressBook * find_address_by_surname(struct AddressBook *list, char *surname)
+{
+    struct AddressBook *tmp = list;
+    while(tmp != NULL){
+	if(strcmp(tmp->surname, surname) == 0){
+	    break;
+	}
+	tmp = tmp->next;
+    }
+    return tmp;
+}
+
+struct AddressBook *find_address_by_email(struct AddressBook *list, char *email)
+{
+    struct AddressBook *tmp = list;
+    while(tmp != NULL){
+	if(strcmp(tmp->email, email) == 0){
+	    break;
+	}
+	tmp = tmp->next;
+    }
+    return tmp;
+}
+
+struct AddressBook *find_address_by_phone (struct AddressBook *list, char *phone)
+{
+    struct AddressBook *tmp = list;
+    while(tmp != NULL){
+	if(strcmp(tmp->phone, phone) == 0){
+	    break;
+	}
+	tmp = tmp->next;
+    }
+    return tmp;
 }
