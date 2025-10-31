@@ -6,10 +6,10 @@ SRC := $(wildcard $(SRC_DIR)/*.c)
 OBJ := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC))
 
 app: $(OBJ)
-	$(CC) $^ -o $@
+	$(CC) -g $^ -o $@
 
 $(OBJ): $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	$(CC) -I include -c $^ -o $@
+	$(CC) -I include -g -c $^ -o $@
 
 $(OBJ_DIR):
 	mkdir -p $@
