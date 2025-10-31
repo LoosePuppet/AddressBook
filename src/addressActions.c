@@ -9,12 +9,12 @@ void load_addresses(FILE **file, struct AddressBook **list, int *count)
 {
     char line[500];
     while(fgets(line, sizeof(line), *file)){
-	struct AddressBook *person = NULL;
-	person = create_node_from_file(line);
+        struct AddressBook *person = NULL;
+        person = create_node_from_file(line);
 
-	if(person != NULL){
-	    add_node(list, person, count);
-	}
+        if(person != NULL){
+            add_node(list, person, count);
+        }
     }
 }
 
@@ -36,7 +36,7 @@ struct AddressBook *create_node(char *name, char *surname, char *email, char *ph
     struct AddressBook *person = NULL;
     person = (struct AddressBook*)malloc(sizeof(struct AddressBook));
     if (person == NULL)
-	return NULL;
+        return NULL;
     strcpy(person->name, name);
     strcpy(person->surname, surname);
     strcpy(person->email, email);
@@ -49,12 +49,12 @@ void add_node(struct AddressBook **list, struct AddressBook *node, int *count)
 {
     struct AddressBook *tmp = *list;
     if(tmp == NULL){
-	*list = node;
-	return;
+        *list = node;
+        return;
     }
 
     while(tmp->next != NULL)
-	tmp = tmp->next;
+        tmp = tmp->next;
 
     tmp->next = node;
     *count += 1;
@@ -65,7 +65,7 @@ void add_node_at_index(struct AddressBook **list, struct AddressBook *node, cons
     struct AddressBook *tmp = *list;
     int i;
     for(i = 0; i < index-1; i++){
-	tmp = tmp->next;
+        tmp = tmp->next;
     }
     struct AddressBook *next = tmp->next;
     tmp->next = node;
@@ -77,9 +77,9 @@ void delete_all_addresses(struct AddressBook **list)
 {
     struct AddressBook *to_delete = *list;
     while(*list != NULL){
-	*list = (*(list))->next;
-	free(to_delete);
-	to_delete = *list;
+        *list = (*(list))->next;
+        free(to_delete);
+        to_delete = *list;
     }
 }
 
@@ -87,7 +87,7 @@ void delete_address_at_index(struct AddressBook **list, const int index)
 {
     struct AddressBook *tmp = *list;
     for(int i = 0; i < index-1; i++){
-	tmp = tmp->next;
+        tmp = tmp->next;
     }
     struct AddressBook *to_delete = tmp->next;
     tmp->next = to_delete->next;
@@ -100,9 +100,9 @@ void print_all_addresses(struct AddressBook *list)
     int i = 0;
     printf("List of saved addresses:\n");
     while(tmp != NULL){
-	printf("%d - %s  %s  %s  %s", i, tmp->name, tmp->surname, tmp->email, tmp->phone);
-	tmp = tmp->next;
-	i++;
+        printf("%d - %s  %s  %s  %s", i, tmp->name, tmp->surname, tmp->email, tmp->phone);
+        tmp = tmp->next;
+        i++;
     }
 }
 
@@ -124,10 +124,10 @@ struct AddressBook *find_address_by_name(struct AddressBook *list, char *name)
 {
     struct AddressBook *tmp = list;
     while(tmp != NULL){
-	if(strcmp(tmp->name, name) == 0){
-	    break;
-	}
-	tmp = tmp->next;
+        if(strcmp(tmp->name, name) == 0){
+            break;
+        }
+        tmp = tmp->next;
     }
     return tmp;
 }
@@ -136,10 +136,10 @@ struct AddressBook * find_address_by_surname(struct AddressBook *list, char *sur
 {
     struct AddressBook *tmp = list;
     while(tmp != NULL){
-	if(strcmp(tmp->surname, surname) == 0){
-	    break;
-	}
-	tmp = tmp->next;
+        if(strcmp(tmp->surname, surname) == 0){
+            break;
+        }
+        tmp = tmp->next;
     }
     return tmp;
 }
@@ -148,10 +148,10 @@ struct AddressBook *find_address_by_email(struct AddressBook *list, char *email)
 {
     struct AddressBook *tmp = list;
     while(tmp != NULL){
-	if(strcmp(tmp->email, email) == 0){
-	    break;
-	}
-	tmp = tmp->next;
+        if(strcmp(tmp->email, email) == 0){
+            break;
+        }
+        tmp = tmp->next;
     }
     return tmp;
 }
@@ -160,10 +160,10 @@ struct AddressBook *find_address_by_phone (struct AddressBook *list, char *phone
 {
     struct AddressBook *tmp = list;
     while(tmp != NULL){
-	if(strcmp(tmp->phone, phone) == 0){
-	    break;
-	}
-	tmp = tmp->next;
+        if(strcmp(tmp->phone, phone) == 0){
+            break;
+        }
+        tmp = tmp->next;
     }
     return tmp;
 }
