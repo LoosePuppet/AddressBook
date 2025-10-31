@@ -232,7 +232,7 @@ void search_by_text(struct AddressBook *list)
     printf("Search text: ");
     fgets(par, 49, stdin);
     if (!(ptr = strchr(par, '\n'))) {
-        par[strlen(par) - 1] - '\0';
+        par[strlen(par) - 1] = '\0';
         while(fgetc(stdin) != '\n');
     } else {
         *ptr = '\0';
