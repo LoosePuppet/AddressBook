@@ -70,3 +70,38 @@ void add_node_at_index(struct AddressBook **list, struct AddressBook *node, cons
     node->next = next;
     *count++;
 }
+
+void delete_all_addresses(struct AddressBook **list)
+{
+    struct AddressBook *to_delete = *list;
+    while(*list != NULL){
+	*list = (*(list))->next;
+	free(to_delete);
+	to_delete = *list;
+    }
+}
+
+void delete_address_at_index(struct AddressBook **list, const int index)
+{
+    struct AddressBook *tmp = *list;
+    for(int i = 0; i < index-1; i++){
+	tmp = tmp->next;
+    }
+    struct AddressBook *to_delete = tmp->next;
+    tmp->next = to_delete->next;
+    free(to_delete);
+}
+
+void print_all_addresses(struct AddressBook *list)
+{
+    struct AddressBook tmp = *list;
+    while(tmp != NULL){
+	printf("%s %s %s %s\n", tmp->name, tmp->surname, tmp->email, tmp->phone);
+	tmp = tmp->next;
+    }
+}
+
+void print_address(struct AddressBook address)
+{
+    printf("%s %s %s %s\n", address->name, address->surname, address->email, address->phone);
+}
