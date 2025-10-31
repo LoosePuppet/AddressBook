@@ -24,4 +24,4 @@ void delete_all_addresses(struct AddressBook **list);
 void delete_address_at_index(struct AddressBook **list, const int index);
 void load_addresses(FILE *file, struct AddressBook **list, int *count);
 void print_all_addresses(struct AddressBook *list);
-void print_address(struct AddressBook address);
+void print_address(struct AddressBook *address);
