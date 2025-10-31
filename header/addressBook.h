@@ -12,11 +12,11 @@ struct AddressBook *create_node_from_file(char *line);
 //Used with data from file and user input
 struct AddressBook *create_node(char *name, char *surname, char *email, char *phone);
 ///Functions to find a specif address entry
-struct AddressBook *find_address_by_index(const int index);
-struct AddressBook *find_address_by_name(char *name);
-struct AddressBook *find_address_by_surname(char *surname);
-struct AddressBook *find_address_by_email(char *email);
-struct AddressBook *find_address_by_phone(char *phone);
+struct AddressBook *find_address_by_index(struct AddressBook *list, const int index);
+struct AddressBook *find_address_by_name(struct AddressBook *list, char *name);
+struct AddressBook *find_address_by_surname(struct AddressBook *list, char *surname);
+struct AddressBook *find_address_by_email(struct AddressBook *list, char *email);
+struct AddressBook *find_address_by_phone(struct AddressBook *list, char *phone);
 
 void add_node(struct AddressBook **list, struct AddressBook *node, int *count);
 void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index, int *count);
