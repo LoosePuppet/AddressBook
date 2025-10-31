@@ -2,19 +2,26 @@ struct AddressBook {
 	char *name;
 	char *surname;
 	char *email;
-	char *number;
+	char *phone;
 	struct AddressBook *next;
 };
 
-struct AddressBook *create_node_from_file(const char *line);
+///functions for creating new nodes in the address book
+//Used when reading data from a file
+struct AddressBook *create_node_from_file(char *line);
+//Used with data from file and user input
 struct AddressBook *create_node(char *name, char *surname, char *email, char *phone);
-struct AddressBook *create_node_at_index(char *name, char *surname, char *email, char *phone, const int index);
+///Functions to find a specif address entry
 struct AddressBook *find_address_by_index(const int index);
 struct AddressBook *find_address_by_name(char *name);
 struct AddressBook *find_address_by_surname(char *surname);
 struct AddressBook *find_address_by_email(char *email);
 struct AddressBook *find_address_by_phone(char *phone);
-int delete_all_addresses(struct AddressBook **list);
-int delete_address_at_index(struct AddressBook **list);
-void load_addresses(const FILE *file, struct AddressBook **list);
+
+void add_node(struct AddressBook **list, struct AddressBook *node);
+void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index);
+void delete_all_addresses(struct AddressBook **list);
+void delete_address_at_index(struct AddressBook **list, const int index);
+void load_addresses(FILE *file, struct AddressBook **list);
 void print_all_addresses(struct AddressBook *list);
+void print_address(struct AddressBook address);
