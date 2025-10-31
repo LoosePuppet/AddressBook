@@ -3,6 +3,10 @@
 #include <stdlib.h>
 #include "addressBook.h"
 
+void adding_node(struct AddressBook **list, int *count);
+void searching_node(struct AddressBook *list, const int count);
+void search_by_text(struct AddressBook *list);
+
 int main(void)
 {
     struct AddressBook *list = NULL;
@@ -30,103 +34,193 @@ int main(void)
 	switch (input) {
 	    case 'A':
 	    case 'a':
-		char *ptr = NULL;
-		char name[20];
-		printf("Write a name: ");
-		fgets(name, 19, stdin);
-		if (!(ptr = strchr(name, '\n'))) {
-		    name[strlen(name) - 1] = '\0';
-		    while(fgetc(stdin) != '\n');
-		} else {
-			*ptr = '\0';
-		}
-
-		char surname[30];
-		printf("Write a surname: ");
-		fgets(surname, 29, stdin);
-		if (!(ptr = strchr(surname, '\n'))) {
-		    surname[strlen(surname) - 1] = '\0';
-		    while(fgetc(stdin) != '\n');
-		} else {
-			*ptr = '\0';
-		}
-
-		char email[50];
-		printf("Write a email: ");
-		fgets(email, 49, stdin);
-		if (!(ptr = strchr(email, '\n'))) {
-		    email[strlen(email) - 1] = '\0';
-		    while(fgetc(stdin) != '\n');
-		} else {
-			*ptr = '\0';
-		}
-
-		char phone[20];
-		printf("Write a phone: ");
-		fgets(phone, 19, stdin);
-		if (!(ptr = strchr(phone, '\n'))) {
-		    phone[strlen(phone) - 1] = '\n';
-		    while(fgetc(stdin) != '\n');
-		}
-
-		struct AddressBook *node = create_node(name, surname, email, phone);
-		if(node == NULL){
-		    perror("Failed to add entry to address book");
-		    break;
-		}
-		printf("Add the address to the (E)nd or at an (I)ndex?: ");
-		char pos = fgetc(stdin);
-		fgetc(stdin);
-		switch(pos){
-		    case'E':
-		    case'e':
-			add_node(&list, node, &count);
-			printf("Node added\n");
-			break;
-		    case 'I':
-		    case 'i':
-			printf("Write an index where to add entry: ");
-			int num = -1;
-			scanf("%d", &num);
-			while(fgetc(stdin) != '\n');
-			if (num == -1) {
-			    printf("Incorect number format\n");
-			    break;
-			}
-			if (num >= count) {
-			   printf("Index larger than the address book\n");
-			   break;
-			}
-			add_node_at_index(&list, node, num, &count);
-			printf("Node added\n");
-			break;
-		    default:
-			printf("Invalid input\n");
-			break;
-		}
-		break;
+            adding_node(&list, &count);
+            break;
 	    case 'P':
 	    case 'p':
-		if(count == 0){
-		    printf("Address book is empty\n");
-		    break;
-		}
-		print_all_addresses(list);
-		break;
+            if(count == 0){
+                printf("Address book is empty\n");
+                break;
+            }
+            print_all_addresses(list);
+            break;
 	    case 'F':
 	    case 'f':
-		break;
+            searching_node(list, count);
+            break;
 	    case 'D':
 	    case 'd':
-		break;
+            break;
 	    case 'Q':
 	    case 'q':
-		printf("Closing program\n");
-		return 0;
+            printf("Closing program\n");
+            return 0;
 	    default:
-		printf("Please input a valid option\n");
+            printf("Please input a valid option\n");
 	}
     }
 
     return 0;
+}
+
+void adding_node(struct AddressBook **list, int *count)
+{
+	char *ptr = NULL;
+	char name[20];
+	printf("Write a name: ");
+	fgets(name, 19, stdin);
+	if (!(ptr = strchr(name, '\n'))) {
+	    name[strlen(name) - 1] = '\0';
+	    while(fgetc(stdin) != '\n');
+	} else {
+		*ptr = '\0';
+	}
+
+	char surname[30];
+	printf("Write a surname: ");
+	fgets(surname, 29, stdin);
+	if (!(ptr = strchr(surname, '\n'))) {
+	    surname[strlen(surname) - 1] = '\0';
+	    while(fgetc(stdin) != '\n');
+	} else {
+		*ptr = '\0';
+	}
+
+	char email[50];
+	printf("Write a email: ");
+	fgets(email, 49, stdin);
+	if (!(ptr = strchr(email, '\n'))) {
+	    email[strlen(email) - 1] = '\0';
+	    while(fgetc(stdin) != '\n');
+	} else {
+		*ptr = '\0';
+	}
+
+	char phone[20];
+	printf("Write a phone: ");
+	fgets(phone, 19, stdin);
+	if (!(ptr = strchr(phone, '\n'))) {
+	    phone[strlen(phone) - 1] = '\n';
+	    while(fgetc(stdin) != '\n');
+	}
+
+	struct AddressBook *node = create_node(name, surname, email, phone);
+	if(node == NULL){
+	    perror("Failed to add entry to address book");
+	    return;
+	}
+	printf("Add the address to the (E)nd or at an (I)ndex?: ");
+	char pos = fgetc(stdin);
+	fgetc(stdin);
+	switch(pos){
+	    case'E':
+	    case'e':
+            add_node(list, node, count);
+            printf("Node added\n");
+            break;
+	    case 'I':
+	    case 'i':
+            printf("Write an index where to add entry: ");
+
+            int num = -1;
+            scanf("%d", &num);
+            while(fgetc(stdin) != '\n');
+
+            if (num == -1) {
+                printf("Incorect number format\n");
+                break;
+            }
+            if (num > *count) {
+               printf("Index larger than the address book\n");
+               break;
+            }
+
+            add_node_at_index(list, node, num, count);
+            printf("Node added\n");
+		break;
+	    default:
+            printf("Invalid input\n");
+            break;
+	}
+
+}
+
+void searching_node(struct AddressBook *list, const int count)
+{
+    printf("Search by (T)ext/(I)ndex: ");
+    char input = fgetc(stdin);
+    while(fgetc(stdin) != '\n');
+    switch(input){
+        case 'I':
+        case 'i':
+            printf("Entry index: ");
+            int num = -1;
+            scanf("%d", &num);
+            while(fgetc(stdin) != '\n');
+
+            if (num == -1) {
+                printf("Incorect number format\n");
+                break;
+            }
+            if (num > count) {
+               printf("Index larger than the address book\n");
+               break;
+            }
+            struct AddressBook *person = find_address_by_index(list, num);
+            if (person == NULL) {
+                printf("Failed to get entry\n");
+            } else {
+                print_address(person);
+            }
+            break;
+        case 'T':
+        case 't':
+            search_by_text(list);
+            break;
+        default:
+            printf("Invalid symbol\n");
+            break;
+    }
+}
+
+void search_by_text(struct AddressBook *list)
+{
+    char par[50];
+    char *ptr = NULL;
+    printf("Search text: ");
+    fgets(par, 49, stdin);
+    if (!(ptr = strchr(par, '\n'))) {
+        par[strlen(par) - 1] - '\0';
+        while(fgetc(stdin) != '\n');
+    } else {
+        *ptr = '\0';
+    }
+    printf("Search by (N)ame, (S)urname, (E)mail, (P)hone: ");
+    char input = fgetc(stdin);
+    while(fgetc(stdin) != '\n');
+    struct AddressBook *person = NULL;
+    switch(input) {
+        case 'N':
+        case 'n':
+            person = find_address_by_name(list, par);
+            break;
+        case 'S':
+        case 's':
+            person = find_address_by_surname(list, par);
+            break;
+        case 'E':
+        case 'e':
+            person = find_address_by_email(list, par);
+            break;
+        case 'P':
+        case 'p':
+            person = find_address_by_phone(list, par);
+            break;
+    }
+    if (person == NULL) {
+        printf("Failed to find a match\n");
+        return;
+    } else {
+        print_address(person);
+    }
 }
