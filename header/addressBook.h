@@ -18,10 +18,10 @@ struct AddressBook *find_address_by_surname(char *surname);
 struct AddressBook *find_address_by_email(char *email);
 struct AddressBook *find_address_by_phone(char *phone);
 
-void add_node(struct AddressBook **list, struct AddressBook *node);
-void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index);
+void add_node(struct AddressBook **list, struct AddressBook *node, int *count);
+void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index, int *count);
 void delete_all_addresses(struct AddressBook **list);
 void delete_address_at_index(struct AddressBook **list, const int index);
-void load_addresses(FILE *file, struct AddressBook **list);
+void load_addresses(FILE *file, struct AddressBook **list, int *count);
 void print_all_addresses(struct AddressBook *list);
 void print_address(struct AddressBook address);
