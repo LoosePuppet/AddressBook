@@ -1,14 +1,132 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include "addressBook.h"
 
 int main(void)
 {
     struct AddressBook *list = NULL;
     int count = 0;
-    char file_name[] = "addresses.csv";
+
+    char *file = NULL;
+    char *file_name = "/addresses.csv";
+    file = (char *)malloc(strlen(getenv("HOME")) + strlen(file_name) + 1);
+    strcpy(file, getenv("HOME"));
+    strcat(file, file_name);
     FILE *address_file = NULL;
-    address_file = fopen(file_name, "r");
-    if(address_file != NULL){
+    address_file = fopen(file, "r");
+
+    if (address_file != NULL) {
+	load_addresses(&address_file, &list, &count);
+	fclose(address_file);
     }
+
+    while (1) {
+	printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
+	char input;
+	input = fgetc(stdin);
+	while(fgetc(stdin) != '\n');
+
+	switch (input) {
+	    case 'A':
+	    case 'a':
+		char *ptr = NULL;
+		char name[20];
+		printf("Write a name: ");
+		fgets(name, 19, stdin);
+		if (!(ptr = strchr(name, '\n'))) {
+		    name[strlen(name) - 1] = '\0';
+		    while(fgetc(stdin) != '\n');
+		} else {
+			*ptr = '\0';
+		}
+
+		char surname[30];
+		printf("Write a surname: ");
+		fgets(surname, 29, stdin);
+		if (!(ptr = strchr(surname, '\n'))) {
+		    surname[strlen(surname) - 1] = '\0';
+		    while(fgetc(stdin) != '\n');
+		} else {
+			*ptr = '\0';
+		}
+
+		char email[50];
+		printf("Write a email: ");
+		fgets(email, 49, stdin);
+		if (!(ptr = strchr(email, '\n'))) {
+		    email[strlen(email) - 1] = '\0';
+		    while(fgetc(stdin) != '\n');
+		} else {
+			*ptr = '\0';
+		}
+
+		char phone[20];
+		printf("Write a phone: ");
+		fgets(phone, 19, stdin);
+		if (!(ptr = strchr(phone, '\n'))) {
+		    phone[strlen(phone) - 1] = '\n';
+		    while(fgetc(stdin) != '\n');
+		}
+
+		struct AddressBook *node = create_node(name, surname, email, phone);
+		if(node == NULL){
+		    perror("Failed to add entry to address book");
+		    break;
+		}
+		printf("Add the address to the (E)nd or at an (I)ndex?: ");
+		char pos = fgetc(stdin);
+		fgetc(stdin);
+		switch(pos){
+		    case'E':
+		    case'e':
+			add_node(&list, node, &count);
+			printf("Node added\n");
+			break;
+		    case 'I':
+		    case 'i':
+			printf("Write an index where to add entry: ");
+			int num = -1;
+			scanf("%d", &num);
+			while(fgetc(stdin) != '\n');
+			if (num == -1) {
+			    printf("Incorect number format\n");
+			    break;
+			}
+			if (num >= count) {
+			   printf("Index larger than the address book\n");
+			   break;
+			}
+			add_node_at_index(&list, node, num, &count);
+			printf("Node added\n");
+			break;
+		    default:
+			printf("Invalid input\n");
+			break;
+		}
+		break;
+	    case 'P':
+	    case 'p':
+		if(count == 0){
+		    printf("Address book is empty\n");
+		    break;
+		}
+		print_all_addresses(list);
+		break;
+	    case 'F':
+	    case 'f':
+		break;
+	    case 'D':
+	    case 'd':
+		break;
+	    case 'Q':
+	    case 'q':
+		printf("Closing program\n");
+		return 0;
+	    default:
+		printf("Please input a valid option\n");
+	}
+    }
+
     return 0;
 }

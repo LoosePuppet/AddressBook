@@ -1,8 +1,11 @@
+#ifndef ADDRESS_H
+#define ADDRESS_H
+
 struct AddressBook {
-	char *name;
-	char *surname;
-	char *email;
-	char *phone;
+	char name[20];
+	char surname[30];
+	char email[50];
+	char phone[20];
 	struct AddressBook *next;
 };
 
@@ -22,6 +25,8 @@ void add_node(struct AddressBook **list, struct AddressBook *node, int *count);
 void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index, int *count);
 void delete_all_addresses(struct AddressBook **list);
 void delete_address_at_index(struct AddressBook **list, const int index);
-void load_addresses(FILE *file, struct AddressBook **list, int *count);
+void load_addresses(FILE **file, struct AddressBook **list, int *count);
 void print_all_addresses(struct AddressBook *list);
 void print_address(struct AddressBook *address);
+
+#endif
