@@ -6,6 +6,7 @@
 void adding_node(struct AddressBook **list, int *count);
 void searching_node(struct AddressBook *list, const int count);
 void search_by_text(struct AddressBook *list);
+void deleting_nodes(struct AddressBook **list, int *count);
 
 int main(void)
 {
@@ -26,41 +27,82 @@ int main(void)
     }
 
     while (1) {
-	printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
-	char input;
-	input = fgetc(stdin);
-	while(fgetc(stdin) != '\n');
+        printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
+        char input;
+        input = fgetc(stdin);
+        while(fgetc(stdin) != '\n');
 
-	switch (input) {
-	    case 'A':
-	    case 'a':
-            adding_node(&list, &count);
-            break;
-	    case 'P':
-	    case 'p':
-            if(count == 0){
-                printf("Address book is empty\n");
+        switch (input) {
+            case 'A':
+            case 'a':
+                adding_node(&list, &count);
                 break;
-            }
-            print_all_addresses(list);
-            break;
-	    case 'F':
-	    case 'f':
-            searching_node(list, count);
-            break;
-	    case 'D':
-	    case 'd':
-            break;
-	    case 'Q':
-	    case 'q':
-            printf("Closing program\n");
-            return 0;
-	    default:
-            printf("Please input a valid option\n");
-	}
+            case 'P':
+            case 'p':
+                if(count == 0){
+                    printf("Address book is empty\n");
+                    break;
+                }
+                print_all_addresses(list);
+                break;
+            case 'F':
+            case 'f':
+                searching_node(list, count);
+                break;
+            case 'D':
+            case 'd':
+                deleting_nodes(&list, &count);
+                break;
+            case 'Q':
+            case 'q':
+                printf("Closing program\n");
+                return 0;
+            default:
+                printf("Please input a valid option\n");
+                break;
+        }
     }
 
     return 0;
+}
+
+void deleting_nodes(struct AddressBook **list, int *count)
+{
+    printf("Delete (A)ll entries or at (I)ndex: ");
+    char input;
+    input = fgetc(stdin);
+    while(fgetc(stdin) != '\n');
+
+    switch(input) {
+        case 'A':
+        case 'a':
+            delete_all_addresses(list, count);
+            printf("Deleted all entries\n");
+            break;
+        case 'I':
+        case 'i':
+            printf("Write an index where to add entry: ");
+
+            int num = -1;
+            scanf("%d", &num);
+            while(fgetc(stdin) != '\n');
+
+            if (num < 0) {
+                printf("Incorect number format\n");
+                break;
+            }
+            if (num > *count) {
+               printf("Index larger than the address book\n");
+               break;
+            }
+            
+            delete_address_at_index(list, num, count);
+            printf("Deleted entry\n");
+            break;
+        default:
+            printf("Invalid input\n");
+            break;
+    }
 }
 
 void adding_node(struct AddressBook **list, int *count)
@@ -126,7 +168,7 @@ void adding_node(struct AddressBook **list, int *count)
             scanf("%d", &num);
             while(fgetc(stdin) != '\n');
 
-            if (num == -1) {
+            if (num < 0) {
                 printf("Incorect number format\n");
                 break;
             }
@@ -158,7 +200,7 @@ void searching_node(struct AddressBook *list, const int count)
             scanf("%d", &num);
             while(fgetc(stdin) != '\n');
 
-            if (num == -1) {
+            if (num < 0) {
                 printf("Incorect number format\n");
                 break;
             }
@@ -178,7 +220,7 @@ void searching_node(struct AddressBook *list, const int count)
             search_by_text(list);
             break;
         default:
-            printf("Invalid symbol\n");
+            printf("Invalid input\n");
             break;
     }
 }
@@ -215,6 +257,9 @@ void search_by_text(struct AddressBook *list)
         case 'P':
         case 'p':
             person = find_address_by_phone(list, par);
+            break;
+        default:
+            printf("Invalid input\n");
             break;
     }
     if (person == NULL) {
