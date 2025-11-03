@@ -23,7 +23,7 @@ struct AddressBook *find_address_by_phone(struct AddressBook *list, char *phone)
 
 void add_node(struct AddressBook **list, struct AddressBook *node, int *count);
 void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index, int *count);
-void delete_all_addresses(struct AddressBook **list, int *count);
+void delete_all_addresses(struct AddressBook **list);
 void delete_address_at_index(struct AddressBook **list, const int index, int *count);
 void load_addresses(FILE **file, struct AddressBook **list, int *count);
 void print_all_addresses(struct AddressBook *list);

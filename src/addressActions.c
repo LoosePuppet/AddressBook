@@ -79,7 +79,7 @@ void add_node_at_index(struct AddressBook **list, struct AddressBook *node, cons
     *count += 1;;
 }
 
-void delete_all_addresses(struct AddressBook **list, int *count)
+void delete_all_addresses(struct AddressBook **list)
 {
     struct AddressBook *to_delete = *list;
     while(*list != NULL){
@@ -87,7 +87,6 @@ void delete_all_addresses(struct AddressBook **list, int *count)
         free(to_delete);
         to_delete = *list;
     }
-    *count = 0;
 }
 
 void delete_address_at_index(struct AddressBook **list, const int index, int *count)
