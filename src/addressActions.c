@@ -66,6 +66,7 @@ void add_node_at_index(struct AddressBook **list, struct AddressBook *node, cons
         struct AddressBook *first = node;
         first->next = *list;
         *list = first;
+        return;
     }
     struct AddressBook *tmp = *list;
     int i;
@@ -91,6 +92,12 @@ void delete_all_addresses(struct AddressBook **list, int *count)
 
 void delete_address_at_index(struct AddressBook **list, const int index, int *count)
 {
+    if(index == 0){
+        struct AddressBook *del = *list;
+        *list = (*(list))->next;
+        free(del);
+        return;
+    }
     struct AddressBook *tmp = *list;
     for(int i = 0; i < index-1; i++){
         tmp = tmp->next;
