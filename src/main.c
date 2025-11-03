@@ -1,11 +1,25 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <signal.h>
 #include "addressBook.h"
 #include "eventHandle.h"
 
+volatile sig_atomic_t run = 1;
+
+void sig_handler(int signum)
+{
+    printf("\nSignal caught\n");
+    fprintf(stdin, "ppp0\n");
+    run = 0;
+}
+
 int main(void)
 {
+    signal(SIGINT, sig_handler);
+    signal(SIGTERM, sig_handler);
+    signal(SIGSTOP, sig_handler);
+
     struct AddressBook *list = NULL;
     int count = 0;
 
@@ -23,10 +37,11 @@ int main(void)
     }
     free(file);
 
-    while (1) {
+    while (run) {
         printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
         char input;
         input = fgetc(stdin);
+        printf("%c\n", input);
         while(fgetc(stdin) != '\n');
 
         switch (input) {
@@ -53,13 +68,15 @@ int main(void)
             case 'Q':
             case 'q':
                 printf("Closing program\n");
-                delete_all_addresses(&list, &count);
+                delete_all_addresses(&list);
                 return 0;
             default:
                 printf("Please input a valid option\n");
                 break;
         }
     }
+    printf("Closing program\n");
+    delete_all_addresses(&list);
 
     return 0;
 }
