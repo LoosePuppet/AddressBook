@@ -13,7 +13,8 @@ void deleting_nodes(struct AddressBook **list, int *count)
     switch(input) {
         case 'A':
         case 'a':
-            delete_all_addresses(list, count);
+            delete_all_addresses(list);
+            *count = 0;
             printf("Deleted all entries\n");
             break;
         case 'I':
@@ -42,46 +43,34 @@ void deleting_nodes(struct AddressBook **list, int *count)
     }
 }
 
+void handle_node_add_input(char *var,const int size, char *type)
+{
+    char *ptr = NULL;
+	printf("Write a %s: ", type);
+	fgets(var, size-1, stdin);
+	if (!(ptr = strchr(var, '\n'))) {
+	    var[strlen(var) - 1] = '\0';
+	    while(fgetc(stdin) != '\n');
+	} else {
+		*ptr = '\0';
+	}
+    if(strcmp(type, "phone") == 0)
+        *ptr = '\n';
+}
+
 void hanndle_node_add(struct AddressBook **list, int *count)
 {
-	char *ptr = NULL;
 	char name[20];
-	printf("Write a name: ");
-	fgets(name, 19, stdin);
-	if (!(ptr = strchr(name, '\n'))) {
-	    name[strlen(name) - 1] = '\0';
-	    while(fgetc(stdin) != '\n');
-	} else {
-		*ptr = '\0';
-	}
+    handle_node_add_input(name, 20, "name");
 
 	char surname[30];
-	printf("Write a surname: ");
-	fgets(surname, 29, stdin);
-	if (!(ptr = strchr(surname, '\n'))) {
-	    surname[strlen(surname) - 1] = '\0';
-	    while(fgetc(stdin) != '\n');
-	} else {
-		*ptr = '\0';
-	}
+    handle_node_add_input(surname, 30, "surname");
 
 	char email[50];
-	printf("Write a email: ");
-	fgets(email, 49, stdin);
-	if (!(ptr = strchr(email, '\n'))) {
-	    email[strlen(email) - 1] = '\0';
-	    while(fgetc(stdin) != '\n');
-	} else {
-		*ptr = '\0';
-	}
+    handle_node_add_input(email, 50, "email");
 
 	char phone[20];
-	printf("Write a phone: ");
-	fgets(phone, 19, stdin);
-	if (!(ptr = strchr(phone, '\n'))) {
-	    phone[strlen(phone) - 1] = '\n';
-	    while(fgetc(stdin) != '\n');
-	}
+    handle_node_add_input(phone, 20, "phone");
 
 	struct AddressBook *node = create_node(name, surname, email, phone);
 	if(node == NULL){
@@ -204,5 +193,6 @@ void search_by_text(struct AddressBook *list)
         return;
     } else {
         print_all_addresses(person);
+        delete_all_addresses(&person);
     }
 }
