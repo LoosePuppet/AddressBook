@@ -10,7 +10,6 @@ volatile sig_atomic_t run = 1;
 void sig_handler(int signum)
 {
     printf("\nSignal caught\n");
-    fprintf(stdin, "ppp0\n");
     run = 0;
 }
 
