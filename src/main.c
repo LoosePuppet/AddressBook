@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include "addressBook.h"
 
-void adding_node(struct AddressBook **list, int *count);
+void hanndle_node_add(struct AddressBook **list, int *count);
 void searching_node(struct AddressBook *list, const int count);
 void search_by_text(struct AddressBook *list);
 void deleting_nodes(struct AddressBook **list, int *count);
@@ -35,7 +35,7 @@ int main(void)
         switch (input) {
             case 'A':
             case 'a':
-                adding_node(&list, &count);
+                hanndle_node_add(&list, &count);
                 break;
             case 'P':
             case 'p':
@@ -56,6 +56,7 @@ int main(void)
             case 'Q':
             case 'q':
                 printf("Closing program\n");
+                delete_all_addresses(&list, &count);
                 return 0;
             default:
                 printf("Please input a valid option\n");
@@ -105,7 +106,7 @@ void deleting_nodes(struct AddressBook **list, int *count)
     }
 }
 
-void adding_node(struct AddressBook **list, int *count)
+void hanndle_node_add(struct AddressBook **list, int *count)
 {
 	char *ptr = NULL;
 	char name[20];
@@ -212,7 +213,7 @@ void searching_node(struct AddressBook *list, const int count)
             if (person == NULL) {
                 printf("Failed to get entry\n");
             } else {
-                print_address(person);
+                print_address(person, num);
             }
             break;
         case 'T':
@@ -266,6 +267,6 @@ void search_by_text(struct AddressBook *list)
         printf("Failed to find a match\n");
         return;
     } else {
-        print_address(person);
+        print_all_addresses(person);
     }
 }

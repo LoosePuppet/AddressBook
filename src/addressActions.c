@@ -62,6 +62,11 @@ void add_node(struct AddressBook **list, struct AddressBook *node, int *count)
 
 void add_node_at_index(struct AddressBook **list, struct AddressBook *node, const int index, int *count)
 {
+    if (index == 0) {
+        struct AddressBook *first = node;
+        first->next = *list;
+        *list = first;
+    }
     struct AddressBook *tmp = *list;
     int i;
     for(i = 0; i < index-1; i++){
@@ -102,15 +107,15 @@ void print_all_addresses(struct AddressBook *list)
     int i = 0;
     printf("List of saved addresses:\n");
     while(tmp != NULL){
-        printf("%d - %s  %s  %s  %s", i, tmp->name, tmp->surname, tmp->email, tmp->phone);
+        print_address(tmp, i);
         tmp = tmp->next;
         i++;
     }
 }
 
-void print_address(struct AddressBook *address)
+void print_address(struct AddressBook *address, const int index)
 {
-    printf("%s  %s  %s  %s", address->name, address->surname, address->email, address->phone);
+    printf("%d - %s  %s  %s  %s", index, address->name, address->surname, address->email, address->phone);
 }
 
 struct AddressBook *find_address_by_index(struct AddressBook *list, const int index)
@@ -122,50 +127,118 @@ struct AddressBook *find_address_by_index(struct AddressBook *list, const int in
     return tmp;
 }
 
+void addrbcpy(struct AddressBook *dest, struct AddressBook *sourc)
+{
+    strcpy(dest->name, sourc->name);
+    strcpy(dest->surname, sourc->surname);
+    strcpy(dest->email, sourc->email);
+    strcpy(dest->phone, sourc->phone);
+}
+
 struct AddressBook *find_address_by_name(struct AddressBook *list, char *name)
 {
     struct AddressBook *tmp = list;
+    struct AddressBook *result = NULL;
+    struct AddressBook *result_tmp = result;
+    struct AddressBook *p = NULL;
     while(tmp != NULL){
         if(strcmp(tmp->name, name) == 0){
-            break;
+            if(result == NULL){
+                result = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+                result_tmp = result;
+            }
+            p = result_tmp;
+            addrbcpy(result_tmp, tmp);
+            result_tmp->next = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+            result_tmp = result_tmp->next;
         }
         tmp = tmp->next;
     }
-    return tmp;
+    if(result != NULL){
+        free(result_tmp);
+        if(p != NULL)
+            p->next = NULL;
+    }
+    return result;
 }
 
 struct AddressBook * find_address_by_surname(struct AddressBook *list, char *surname)
 {
     struct AddressBook *tmp = list;
+    struct AddressBook *result = NULL;
+    struct AddressBook *result_tmp = result;
+    struct AddressBook *p = NULL;
     while(tmp != NULL){
         if(strcmp(tmp->surname, surname) == 0){
-            break;
+            if(result == NULL){
+                result = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+                result_tmp = result;
+            }
+            p = result_tmp;
+            addrbcpy(result_tmp, tmp);
+            result_tmp->next = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+            result_tmp = result_tmp->next;
         }
         tmp = tmp->next;
     }
-    return tmp;
+    if(result != NULL){
+        free(result_tmp);
+        if(p != NULL)
+            p->next = NULL;
+    }
+    return result;
 }
 
 struct AddressBook *find_address_by_email(struct AddressBook *list, char *email)
 {
     struct AddressBook *tmp = list;
+    struct AddressBook *result = NULL;
+    struct AddressBook *result_tmp = NULL;
+    struct AddressBook *p = NULL;
     while(tmp != NULL){
         if(strcmp(tmp->email, email) == 0){
-            break;
+            if(result == NULL){
+                result = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+                result_tmp = result;
+            }
+            p = result_tmp;
+            addrbcpy(result_tmp, tmp);
+            result_tmp->next = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+            result_tmp = result_tmp->next;
         }
         tmp = tmp->next;
     }
-    return tmp;
+    if(result != NULL){
+        free(result_tmp);
+        if(p != NULL)
+            p->next = NULL;
+    }
+    return result;
 }
 
 struct AddressBook *find_address_by_phone (struct AddressBook *list, char *phone)
 {
     struct AddressBook *tmp = list;
+    struct AddressBook *result = NULL;
+    struct AddressBook *result_tmp = result;
+    struct AddressBook *p = NULL;
     while(tmp != NULL){
         if(strcmp(tmp->phone, phone) == 0){
-            break;
+            if(result == NULL){
+                result = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+                result_tmp = result;
+            }
+            p = result_tmp;
+            addrbcpy(result_tmp, tmp);
+            result_tmp->next = (struct AddressBook *)malloc(sizeof(struct AddressBook));
+            result_tmp = result_tmp->next;
         }
         tmp = tmp->next;
     }
-    return tmp;
+    if(result != NULL){
+        free(result_tmp);
+        if(p != NULL)
+            p->next = NULL;
+    }
+    return result;
 }

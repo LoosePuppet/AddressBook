@@ -28,6 +28,6 @@ void delete_address_at_index(struct AddressBook **list, const int index, int *co
 void load_addresses(FILE **file, struct AddressBook **list, int *count);
 void print_all_addresses(struct AddressBook *list);
 //Usually used to print the result of the find_address functions
-void print_address(struct AddressBook *address);
+void print_address(struct AddressBook *address, const int index);
 
 #endif
