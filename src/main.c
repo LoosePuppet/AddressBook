@@ -40,7 +40,6 @@ int main(void)
         printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
         char input;
         input = fgetc(stdin);
-        printf("%c\n", input);
         while(fgetc(stdin) != '\n');
 
         switch (input) {

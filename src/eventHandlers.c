@@ -46,48 +46,48 @@ void deleting_nodes(struct AddressBook **list, int *count)
 void handle_node_add_input(char *var,const int size, char *type)
 {
     char *ptr = NULL;
-	printf("Write a %s: ", type);
-	fgets(var, size-1, stdin);
-	if (!(ptr = strchr(var, '\n'))) {
-	    var[strlen(var) - 1] = '\0';
-	    while(fgetc(stdin) != '\n');
-	} else {
-		*ptr = '\0';
-	}
+    printf("Write a %s: ", type);
+    fgets(var, size-1, stdin);
+    if (!(ptr = strchr(var, '\n'))) {
+        var[strlen(var) - 1] = '\0';
+        while(fgetc(stdin) != '\n');
+    } else {
+        *ptr = '\0';
+    }
     if(strcmp(type, "phone") == 0)
         *ptr = '\n';
 }
 
 void hanndle_node_add(struct AddressBook **list, int *count)
 {
-	char name[20];
+    char name[20];
     handle_node_add_input(name, 20, "name");
 
-	char surname[30];
+    char surname[30];
     handle_node_add_input(surname, 30, "surname");
 
-	char email[50];
+    char email[50];
     handle_node_add_input(email, 50, "email");
 
-	char phone[20];
+    char phone[20];
     handle_node_add_input(phone, 20, "phone");
 
-	struct AddressBook *node = create_node(name, surname, email, phone);
-	if(node == NULL){
-	    perror("Failed to add entry to address book");
-	    return;
+    struct AddressBook *node = create_node(name, surname, email, phone);
+    if(node == NULL){
+        perror("Failed to add entry to address book");
+        return;
 	}
-	printf("Add the address to the (E)nd or at an (I)ndex?: ");
-	char pos = fgetc(stdin);
-	fgetc(stdin);
-	switch(pos){
-	    case'E':
-	    case'e':
+    printf("Add the address to the (E)nd or at an (I)ndex?: ");
+    char pos = fgetc(stdin);
+    fgetc(stdin);
+    switch(pos){
+        case'E':
+        case'e':
             add_node(list, node, count);
             printf("Node added\n");
             break;
-	    case 'I':
-	    case 'i':
+        case 'I':
+        case 'i':
             printf("Write an index where to add entry: ");
 
             int num = -1;
@@ -100,13 +100,15 @@ void hanndle_node_add(struct AddressBook **list, int *count)
             }
             if (num > *count) {
                printf("Index larger than the address book\n");
+               free(node);
                break;
             }
 
             add_node_at_index(list, node, num, count);
             printf("Node added\n");
-		break;
-	    default:
+    	break;
+        default:
+            free(node);
             printf("Invalid input\n");
             break;
 	}
