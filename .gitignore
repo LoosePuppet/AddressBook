@@ -1,2 +1,4 @@
 obj/
 app
+lib/obj
+lib/*.so
