@@ -128,7 +128,7 @@ struct AddressBook *find_address_by_index(struct AddressBook *list, const int in
 {
     struct AddressBook *tmp = list;
     for(int i = 0; i < index; i++){
-	    tmp = tmp->next;
+        tmp = tmp->next;
     }
     return tmp;
 }
