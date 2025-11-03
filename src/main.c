@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <signal.h>
+#include <ctype.h>
 #include "addressBook.h"
 #include "eventHandle.h"
 
@@ -40,14 +41,13 @@ int main(void)
         printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
         char input;
         input = fgetc(stdin);
+        input = tolower(input);
         while(fgetc(stdin) != '\n');
 
         switch (input) {
-            case 'A':
             case 'a':
                 hanndle_node_add(&list, &count);
                 break;
-            case 'P':
             case 'p':
                 if(count == 0){
                     printf("Address book is empty\n");
@@ -55,15 +55,12 @@ int main(void)
                 }
                 print_all_addresses(list);
                 break;
-            case 'F':
             case 'f':
                 searching_node(list, count);
                 break;
-            case 'D':
             case 'd':
                 deleting_nodes(&list, &count);
                 break;
-            case 'Q':
             case 'q':
                 printf("Closing program\n");
                 delete_all_addresses(&list);

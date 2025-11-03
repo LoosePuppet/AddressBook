@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include "eventHandle.h"
 
 void deleting_nodes(struct AddressBook **list, int *count)
@@ -8,16 +9,15 @@ void deleting_nodes(struct AddressBook **list, int *count)
     printf("Delete (A)ll entries or at (I)ndex: ");
     char input;
     input = fgetc(stdin);
+    input = tolower(input);
     while(fgetc(stdin) != '\n');
 
     switch(input) {
-        case 'A':
         case 'a':
             delete_all_addresses(list);
             *count = 0;
             printf("Deleted all entries\n");
             break;
-        case 'I':
         case 'i':
             printf("Write an index where to add entry: ");
 
@@ -79,14 +79,13 @@ void hanndle_node_add(struct AddressBook **list, int *count)
 	}
     printf("Add the address to the (E)nd or at an (I)ndex?: ");
     char pos = fgetc(stdin);
+    pos = tolower(pos);
     fgetc(stdin);
     switch(pos){
-        case'E':
         case'e':
             add_node(list, node, count);
             printf("Node added\n");
             break;
-        case 'I':
         case 'i':
             printf("Write an index where to add entry: ");
 
@@ -119,9 +118,9 @@ void searching_node(struct AddressBook *list, const int count)
 {
     printf("Search by (T)ext/(I)ndex: ");
     char input = fgetc(stdin);
+    input = tolower(input);
     while(fgetc(stdin) != '\n');
     switch(input){
-        case 'I':
         case 'i':
             printf("Entry index: ");
             int num = -1;
@@ -143,7 +142,6 @@ void searching_node(struct AddressBook *list, const int count)
                 print_address(person, num);
             }
             break;
-        case 'T':
         case 't':
             search_by_text(list);
             break;
