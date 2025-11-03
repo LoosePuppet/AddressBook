@@ -18,9 +18,10 @@ int main(void)
     address_file = fopen(file, "r");
 
     if (address_file != NULL) {
-	load_addresses(&address_file, &list, &count);
-	fclose(address_file);
+        load_addresses(&address_file, &list, &count);
+        fclose(address_file);
     }
+    free(file);
 
     while (1) {
         printf("What would you like to do: (A)dd to list, (P)rint list, (F)ind in list, (D)elete from list, or (Q)uit: ");
