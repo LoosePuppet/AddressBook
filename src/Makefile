@@ -1,4 +1,3 @@
-CC := gcc
 CFLAGS := -I ../include -g -Wall
 LDFLAGS := -g
 SRC_DIR := ./

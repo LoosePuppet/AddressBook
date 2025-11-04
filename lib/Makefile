@@ -1,4 +1,3 @@
-CC := gcc
 CFLAGS := -c -I ../include -g -Wall -Werror -fPIC
 LDFLAGS := -shared
 SRC_DIR := ./src
