@@ -1,21 +1,25 @@
 CC := gcc
-EXE := app
-OBJ_DIR := ./obj
+CFLAGS := -I ./include -g -Wall
+LDFLAGS := -g
 SRC_DIR := ./src
-LIB_DIR := ./lib
-CFLAGS := -g -L $(LIB_DIR) -Wall
+OBJ_DIR := ./obj
+EXE := app
 
-OBJ := $(wildcard $(OBJ_DIR)/*.o)
 SRC := $(wildcard $(SRC_DIR)/*.c)
-LIB := $(wildcard $(LIB_DIR)/*.so)
+OBJ := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC))
+
+.PHONY: all clean
 
 all: $(EXE)
 
 $(EXE): $(OBJ)
-	$(CC) $(CFLAGS) $^ -o $@ -laddressActions
+	$(CC) $(LDFLAGS) $^ -o $@
 
-$(OBJ): $(SRC)
-	cd $(SRC_DIR) && $(MAKE)
+$(OBJ): $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $^ -o $@
+
+$(OBJ_DIR):
+	mkdir -p $@
 
 clean:
-	$(RM) -rv $(EXE) $(OBJ_DIR) $(LIB)
+	$(RM) -rv $(OBJ_DIR) $(EXE)
